@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/analytics.js?v=2"></script>
+<title>API para parceiros · Mapa do Boi</title>
+<meta name="description" content="Como o sistema do seu açougue, mercado ou loja on-line envia preços e produtos para o app Mapa do Boi.">
+<link rel="canonical" href="https://www.wiltonpelicari.com/mapadoboi/documentation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mapa do Boi">
+<meta property="og:title" content="API para parceiros · Mapa do Boi">
+<meta property="og:url" content="https://www.wiltonpelicari.com/mapadoboi/documentation/">
+<meta property="og:image" content="https://www.wiltonpelicari.com/mapadoboi/img/pt/og.jpg">
+<meta name="theme-color" content="#F2EFEA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/mapadoboi/icon.png">
+<link rel="apple-touch-icon" href="/mapadoboi/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/mapadoboi/site.css?v=2">
+<style>
+  .doc h2 { margin: 48px 0 12px; font-size: 30px; }
+  .doc h3 { margin: 28px 0 8px; font-size: 21px; text-transform: none; }
+  .doc p, .doc li { max-width: 68ch; }
+  .doc code, .doc pre { font: 400 14px/1.55 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  .doc :not(pre) > code { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; white-space: nowrap; }
+  .doc pre { background: var(--band); color: var(--on-band); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 12px 0 20px; }
+  @media (prefers-color-scheme: dark) { .doc pre { background: #0e0f10; color: #F2EFEA; border: 1px solid var(--line); } }
+  .doc pre .c { opacity: .6; }
+  .doc table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 15px; }
+  .doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  .doc th { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; color: var(--muted); }
+  .doc .scroll { overflow-x: auto; }
+  .doc .req { color: var(--accent-text); font-weight: 600; font-size: 13px; }
+  .endpoint { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin: 28px 0 6px; }
+  .endpoint b { font: 600 13px/1 "JetBrains Mono", monospace; padding: 5px 8px; border-radius: 6px; background: var(--accent); color: var(--on-accent); }
+  .endpoint code { font-size: 16px !important; background: none !important; border: 0 !important; padding: 0 !important; }
+  .toc { columns: 2 220px; padding-left: 18px; }
+  .note { border-left: 4px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .card-demo { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: center; }
+  .card-demo .ph { width: 88px; height: 88px; border-radius: 10px; background: var(--line); }
+  .card-demo s { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap narrow">
+<header class="top">
+<a class="brand" href="/mapadoboi/"><picture><source srcset="/mapadoboi/img/logo-dark.webp" media="(prefers-color-scheme: dark)"><img src="/mapadoboi/img/logo.webp" width="300" height="254" alt=""></picture><span>Mapa do Boi</span></a>
+</header>
+
+<main class="page doc">
+<p class="eyebrow">API para parceiros</p>
+<h1>Seus preços <span class="hl">no Mapa do Boi</span></h1>
+<p>Açougues, mercados e lojas on-line mostram seus produtos a quem está olhando aquele corte no app. Esta API recebe o catálogo direto do seu sistema: preço, peso, foto e link. O app baixa as ofertas da região quando há internet e mostra a última versão baixada quando não há.</p>
+
+<ul class="toc">
+  <li><a href="#como-aparece">Como aparece no app</a></li>
+  <li><a href="#autenticacao">Autenticação</a></li>
+  <li><a href="#produto">O produto</a></li>
+  <li><a href="#cortes">Cortes</a></li>
+  <li><a href="#enviar">Enviar o catálogo</a></li>
+  <li><a href="#atualizar">Atualizar alguns produtos</a></li>
+  <li><a href="#retirar">Retirar um produto</a></li>
+  <li><a href="#consultar">Consultar</a></li>
+  <li><a href="#erros">Respostas e erros</a></li>
+  <li><a href="#limites">Limites</a></li>
+</ul>
+
+<h2 id="como-aparece">Como aparece no app</h2>
+<p>Na página de cada corte, logo abaixo da comparação entre países, o app mostra até três ofertas, das mais próximas para as mais distantes, com o nome do produto, a empresa, o peso, o preço e a distância (“~4 km de você”). A pessoa pode trocar o preço do pacote pelo preço a cada 100 g. “Ver todas” abre a lista completa, com filtro por empresa e ordem por preço.</p>
+<p>Ao tocar numa oferta, o app abre o cartão do produto:</p>
+<div class="card card-demo">
+  <div class="ph" aria-hidden="true"></div>
+  <div><b>Picanha Black Angus</b> · 1,1 kg<br><s>R$ 159,00</s> <b>R$ 139,00</b> · R$ 12,64/100 g<br><span style="color:var(--muted)">Carnes na Porta · entrega na sua região</span></div>
+</div>
+<p>O cartão tem a foto (se você enviar <code>imageUrl</code>), o preço anterior riscado (se enviar <code>previousPrice</code>), o preço atual, o endereço da loja mais próxima e um botão que abre a página do produto ou o mapa até a loja, como combinado no cadastro.</p>
+<p><b>Quem vê:</b> lojas físicas aparecem para quem está a até 50 km de uma delas. Lojas on-line aparecem para quem está nas áreas de entrega cadastradas (estados, faixas de CEP, raio a partir de um endereço ou o Brasil todo). Lojas e áreas são cadastradas pelo Mapa do Boi; pela API você envia só os produtos.</p>
+
+<h2 id="autenticacao">Autenticação</h2>
+<p>Toda chamada de integração leva um token no cabeçalho <code>Authorization</code>:</p>
+<pre>Authorization: Bearer mdb_k3x9q2ab_7fh2…</pre>
+<ul>
+  <li><b>Onde pegar:</b> no painel do parceiro, em <a href="https://api.wiltonpelicari.com/mapadoboi/portal">api.wiltonpelicari.com/mapadoboi/portal</a>, em “Gerar token”. Ele aparece uma única vez; guarde-o como uma senha.</li>
+  <li><b>Um token por sistema.</b> Se o ERP e a loja virtual enviam preços, gere um para cada. Assim dá para revogar um sem parar o outro.</li>
+  <li><b>Só do seu servidor.</b> Nunca coloque o token num site, app ou URL. Quem tem o token altera seus preços.</li>
+  <li><b>Revogar:</b> no mesmo painel. O token para de funcionar em até um minuto.</li>
+</ul>
+<p>Para testar o token:</p>
+<pre>curl https://api.wiltonpelicari.com/mapadoboi/v1/sync/me \
+  -H "Authorization: Bearer $MDB_TOKEN"</pre>
+<pre>{ "company": "Carnes na Porta", "website": "https://…", "click": "page",
+  "stores": 0, "zones": 3, "activeProducts": 42 }</pre>
+
+<h2 id="produto">O produto</h2>
+<p>Todas as rotas de envio recebem uma lista de produtos neste formato. Preços em reais, com ponto decimal.</p>
+<div class="scroll">
+<table>
+  <tr><th>Campo</th><th>Tipo</th><th>O que é</th></tr>
+  <tr><td><code>externalId</code> <span class="req">obrigatório</span></td><td>texto, até 100</td><td>O código do produto no seu sistema (SKU). As atualizações casam por ele.</td></tr>
+  <tr><td><code>cut</code> <span class="req">obrigatório</span></td><td>texto</td><td>O código do corte, de <a href="#cortes"><code>GET /v1/cuts</code></a>: <code>picanha</code>, <code>contrafile</code>, <code>tomahawk</code>…</td></tr>
+  <tr><td><code>name</code> <span class="req">obrigatório</span></td><td>texto, até 200</td><td>O nome como deve aparecer no app: “Picanha Angus resfriada”.</td></tr>
+  <tr><td><code>weightGrams</code> <span class="req">obrigatório</span></td><td>inteiro, 1 a 50000</td><td>O peso do pacote em gramas. Venda por quilo: envie <code>1000</code> e o preço do quilo.</td></tr>
+  <tr><td><code>price</code> <span class="req">obrigatório</span></td><td>número</td><td>O preço atual do pacote, em reais. O preço a cada 100 g é calculado pelo app.</td></tr>
+  <tr><td><code>previousPrice</code></td><td>número</td><td>O preço antes da promoção, mostrado riscado. Ignorado se não for maior que <code>price</code>. Envie <code>null</code> para tirar.</td></tr>
+  <tr><td><code>url</code></td><td>texto http(s)</td><td>A página do produto. Sem ela, o botão abre o site da empresa.</td></tr>
+  <tr><td><code>imageUrl</code></td><td>texto https</td><td>A foto do produto, no seu servidor ou CDN. Quadrada ou 4:3, com pelo menos 600 px, JPEG ou WebP, até 500 KB. O app guarda a foto para mostrar sem internet.</td></tr>
+</table>
+</div>
+
+<h2 id="cortes">Cortes</h2>
+<div class="endpoint"><b>GET</b><code>/v1/cuts</code></div>
+<p>A lista de códigos aceitos em <code>cut</code>: os cortes do quadro brasileiro e nomes de mercado que o app conhece (como <code>tomahawk</code>, <code>bife-ancho</code> e <code>t-bone</code>). Não precisa de token. O nome do corte também é aceito (<code>"Contrafilé"</code> vira <code>contrafile</code>), mas prefira o código.</p>
+<pre>[
+  { "code": "picanha",  "name": "Picanha",  "cut": "br16", "alias": null },
+  { "code": "tomahawk", "name": "Tomahawk", "cut": "br8",  "alias": "tomahawk" },
+  …
+]</pre>
+
+<h2 id="enviar">Enviar o catálogo completo</h2>
+<div class="endpoint"><b>PUT</b><code>/v1/sync/products</code></div>
+<p>Envia todos os produtos que devem aparecer no app. O que já existia e não veio nesta chamada sai do app. Use uma vez por dia, ou sempre que o catálogo mudar muito.</p>
+<pre>curl -X PUT https://api.wiltonpelicari.com/mapadoboi/v1/sync/products \
+  -H "Authorization: Bearer $MDB_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "products": [
+      { "externalId": "PIC-1100", "cut": "picanha", "name": "Picanha Black Angus",
+        "weightGrams": 1100, "price": 139.00, "previousPrice": 159.00,
+        "url": "https://sualoja.com.br/picanha-black-angus",
+        "imageUrl": "https://sualoja.com.br/fotos/picanha-black-angus.jpg" },
+      { "externalId": "FRA-900", "cut": "fraldinha", "name": "Fraldinha Angus",
+        "weightGrams": 900, "price": 69.30 }
+    ]
+  }'</pre>
+
+<h2 id="atualizar">Atualizar alguns produtos</h2>
+<div class="endpoint"><b>POST</b><code>/v1/sync/products</code></div>
+<p>Mesmo formato, mas só cria ou atualiza os produtos enviados; os outros continuam como estão. Ideal para mandar uma mudança de preço assim que ela acontece no caixa ou no ERP.</p>
+<pre>curl -X POST https://api.wiltonpelicari.com/mapadoboi/v1/sync/products \
+  -H "Authorization: Bearer $MDB_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "products": [ { "externalId": "FRA-900", "cut": "fraldinha",
+        "name": "Fraldinha Angus", "weightGrams": 900, "price": 59.90, "previousPrice": 69.30 } ] }'</pre>
+
+<h2 id="retirar">Retirar um produto</h2>
+<div class="endpoint"><b>DELETE</b><code>/v1/sync/products/{externalId}</code></div>
+<p>Tira o produto do app (por exemplo, quando acaba o estoque). Responde <code>204</code>, ou <code>404</code> se o produto não existe ou já estava fora. Enviar o produto de novo o traz de volta.</p>
+
+<h2 id="consultar">Consultar</h2>
+<div class="endpoint"><b>GET</b><code>/v1/sync/products</code></div>
+<p>Os seus produtos como estão no Mapa do Boi, inclusive os retirados (<code>"active": false</code>), com o preço a cada 100 g calculado. Bom para conferir a integração.</p>
+<div class="endpoint"><b>GET</b><code>/v1/sync/me</code></div>
+<p>A empresa dona do token e quantos produtos estão no app.</p>
+<p>Impressões e cliques por produto ficam no painel do parceiro.</p>
+
+<h2 id="erros">Respostas e erros</h2>
+<p>Envios respondem <code>200</code> mesmo quando alguns produtos são recusados. Os aceitos são gravados; os recusados vêm explicados:</p>
+<pre>{
+  "received": 2,
+  "upserted": 1,
+  "deactivated": 0,
+  "rejected": [
+    { "index": 1, "externalId": "XYZ-1", "error": "cut \"costelinha\" não existe; veja GET /v1/cuts" }
+  ]
+}</pre>
+<p><code>deactivated</code> conta os produtos que saíram do app num <code>PUT</code>. Os outros códigos:</p>
+<div class="scroll">
+<table>
+  <tr><th>Código</th><th>Quando</th></tr>
+  <tr><td><code>400</code></td><td>O corpo não tem <code>products</code>, não é JSON válido ou tem mais de 5000 produtos.</td></tr>
+  <tr><td><code>401</code></td><td>Sem token, token errado ou revogado.</td></tr>
+  <tr><td><code>429</code></td><td>Muitas chamadas seguidas. Espere um minuto e tente de novo.</td></tr>
+  <tr><td><code>5xx</code></td><td>Falha do nosso lado. Tente de novo com espera crescente (1, 2, 4… minutos).</td></tr>
+</table>
+</div>
+<p>Erros vêm no formato <a href="https://www.rfc-editor.org/rfc/rfc9457">Problem Details</a>, com a explicação em <code>detail</code>.</p>
+
+<h2 id="limites">Limites</h2>
+<ul>
+  <li>60 chamadas por minuto por token.</li>
+  <li>5000 produtos por chamada. Catálogos maiores: um <code>PUT</code> não serve, envie em partes com <code>POST</code> e retire o que saiu com <code>DELETE</code>.</li>
+  <li>Os preços chegam ao app em até um minuto. O app atualiza as ofertas quando é aberto com internet.</li>
+  <li>Por enquanto só no Brasil, em reais.</li>
+</ul>
+
+<div class="note">
+<p style="margin:0">Quer seus produtos no Mapa do Boi? Escreva para <a href="mailto:support@wiltonpelicari.com?subject=Mapa%20do%20Boi%20%C2%B7%20parceiros"><b>support@wiltonpelicari.com</b></a>. A referência técnica completa (OpenAPI) fica em <a href="https://api.wiltonpelicari.com/mapadoboi/docs">api.wiltonpelicari.com/mapadoboi/docs</a>.</p>
+</div>
+</main>
+</div>
+</body>
+</html>

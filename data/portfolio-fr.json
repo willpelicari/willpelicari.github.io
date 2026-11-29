@@ -138,6 +138,39 @@
         "primaryAction": "En savoir plus",
         "secondaryAction": "Assistance",
         "secondaryActionLink": "https://mapadoboi.wiltonpelicari.com/support/#fr"
+      },
+      "06": {
+        "tagline": "La routine et la santé de votre animal",
+        "description": "Promenades avec carte, repas et calories, pipi et caca, médicaments, vaccins et poids des chiens et des chats, enregistrés d’un simple geste. Fonctionne hors ligne et sans compte ; avec Toutou+, toute la famille prend soin de l’animal.",
+        "detailsLabel": "Détails",
+        "details": [
+          {
+            "label": "Catégorie",
+            "value": "Santé et routine des animaux"
+          },
+          {
+            "label": "Plateformes",
+            "value": "Android · iPhone bientôt"
+          },
+          {
+            "label": "Prix",
+            "value": "Gratuit · Toutou+ sans publicité"
+          },
+          {
+            "label": "Langues",
+            "value": "Português · English"
+          },
+          {
+            "label": "Chemin",
+            "value": "toutou.wiltonpelicari.com"
+          }
+        ],
+        "screenshot": "/uploads/toutou-home-pt.webp",
+        "screenshotAlt": "Écran d’accueil de Toutou avec les calories du jour, les minutes d’exercice et la saisie rapide",
+        "mediaStyle": "phone",
+        "primaryAction": "En savoir plus",
+        "secondaryAction": "Rejoindre le test",
+        "secondaryActionLink": "https://toutou.wiltonpelicari.com/en/#testing"
       }
     },
     "getNotifiedLabel": "Soyez averti",
@@ -216,6 +249,20 @@
       "external": true,
       "status": "live",
       "statusLabel": "En ligne",
+      "featured": true
+    },
+    {
+      "number": "06",
+      "kind": "app",
+      "icon": "/icons/toutou.png",
+      "name": "Toutou",
+      "descriptor": "Routine et santé pour chiens et chats",
+      "tileDescription": "En test fermé sur Android · Promenades avec carte, repas, médicaments, vaccins et poids",
+      "pathText": "toutou.wiltonpelicari.com",
+      "link": "https://toutou.wiltonpelicari.com/en/",
+      "external": true,
+      "status": "in-development",
+      "statusLabel": "En test",
       "featured": true
     }
   ],
