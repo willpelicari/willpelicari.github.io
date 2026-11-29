@@ -138,6 +138,39 @@
         "primaryAction": "Learn more",
         "secondaryAction": "Support",
         "secondaryActionLink": "https://mapadoboi.wiltonpelicari.com/support/#en"
+      },
+      "06": {
+        "tagline": "Your pet’s routine and health",
+        "description": "Walks with a map, meals and calories, pee and poop, medications, vaccines and weight for dogs and cats, logged with a tap. Works offline with no account; with Toutou+, the whole family cares for the pet together.",
+        "detailsLabel": "Details",
+        "details": [
+          {
+            "label": "Category",
+            "value": "Pet health and routine"
+          },
+          {
+            "label": "Platforms",
+            "value": "Android · iPhone soon"
+          },
+          {
+            "label": "Price",
+            "value": "Free · Toutou+ with no ads"
+          },
+          {
+            "label": "Languages",
+            "value": "Português · English"
+          },
+          {
+            "label": "Path",
+            "value": "toutou.wiltonpelicari.com"
+          }
+        ],
+        "screenshot": "/uploads/toutou-home-pt.webp",
+        "screenshotAlt": "Toutou home screen with the day’s calories, exercise minutes and quick logging",
+        "mediaStyle": "phone",
+        "primaryAction": "Learn more",
+        "secondaryAction": "Join the beta",
+        "secondaryActionLink": "https://toutou.wiltonpelicari.com/en/#testing"
       }
     },
     "getNotifiedLabel": "Get notified",
@@ -216,6 +249,20 @@
       "external": true,
       "status": "live",
       "statusLabel": "Live",
+      "featured": true
+    },
+    {
+      "number": "06",
+      "kind": "app",
+      "icon": "/icons/toutou.png",
+      "name": "Toutou",
+      "descriptor": "Routine and health for dogs and cats",
+      "tileDescription": "In closed testing on Android · Walks with a map, meals, medications, vaccines and weight",
+      "pathText": "toutou.wiltonpelicari.com",
+      "link": "https://toutou.wiltonpelicari.com/en/",
+      "external": true,
+      "status": "in-development",
+      "statusLabel": "In testing",
       "featured": true
     }
   ],
