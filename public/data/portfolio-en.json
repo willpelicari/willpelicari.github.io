@@ -150,15 +150,15 @@
           },
           {
             "label": "Platforms",
-            "value": "Android · iPhone (TestFlight)"
+            "value": "iPhone · Android (beta)"
           },
           {
             "label": "Price",
-            "value": "Free · Toutou+ with no ads"
+            "value": "Free with no ads · optional Toutou+"
           },
           {
             "label": "Languages",
-            "value": "Português · English"
+            "value": "Português · English · Français"
           },
           {
             "label": "Path",
@@ -169,8 +169,8 @@
         "screenshotAlt": "Toutou home screen with the day’s calories, exercise minutes and quick logging",
         "mediaStyle": "phone",
         "primaryAction": "Learn more",
-        "secondaryAction": "Join the beta",
-        "secondaryActionLink": "https://toutou.wiltonpelicari.com/en/#testing"
+        "secondaryAction": "App Store",
+        "secondaryActionLink": "https://apps.apple.com/app/id6839858489"
       }
     },
     "getNotifiedLabel": "Get notified",
@@ -257,12 +257,12 @@
       "icon": "/icons/toutou.png",
       "name": "Toutou",
       "descriptor": "Routine and health for dogs and cats",
-      "tileDescription": "In closed testing on Android · Walks with a map, meals, medications, vaccines and weight",
+      "tileDescription": "Free on the App Store · Walks with a map, meals, medications, vaccines and weight",
       "pathText": "toutou.wiltonpelicari.com",
       "link": "https://toutou.wiltonpelicari.com/en/",
       "external": true,
-      "status": "in-development",
-      "statusLabel": "In testing",
+      "status": "live",
+      "statusLabel": "Live",
       "featured": true
     }
   ],

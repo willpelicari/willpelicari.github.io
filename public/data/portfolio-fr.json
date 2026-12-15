@@ -150,15 +150,15 @@
           },
           {
             "label": "Plateformes",
-            "value": "Android · iPhone (TestFlight)"
+            "value": "iPhone · Android (bêta)"
           },
           {
             "label": "Prix",
-            "value": "Gratuit · Toutou+ sans publicité"
+            "value": "Gratuit et sans publicité · Toutou+ en option"
           },
           {
             "label": "Langues",
-            "value": "Português · English"
+            "value": "Português · English · Français"
           },
           {
             "label": "Chemin",
@@ -169,8 +169,8 @@
         "screenshotAlt": "Écran d’accueil de Toutou avec les calories du jour, les minutes d’exercice et la saisie rapide",
         "mediaStyle": "phone",
         "primaryAction": "En savoir plus",
-        "secondaryAction": "Rejoindre le test",
-        "secondaryActionLink": "https://toutou.wiltonpelicari.com/en/#testing"
+        "secondaryAction": "App Store",
+        "secondaryActionLink": "https://apps.apple.com/app/id6839858489"
       }
     },
     "getNotifiedLabel": "Soyez averti",
@@ -257,12 +257,12 @@
       "icon": "/icons/toutou.png",
       "name": "Toutou",
       "descriptor": "Routine et santé pour chiens et chats",
-      "tileDescription": "En test fermé sur Android · Promenades avec carte, repas, médicaments, vaccins et poids",
+      "tileDescription": "Gratuit sur l’App Store · Promenades avec carte, repas, médicaments, vaccins et poids",
       "pathText": "toutou.wiltonpelicari.com",
-      "link": "https://toutou.wiltonpelicari.com/en/",
+      "link": "https://toutou.wiltonpelicari.com/fr/",
       "external": true,
-      "status": "in-development",
-      "statusLabel": "En test",
+      "status": "live",
+      "statusLabel": "En ligne",
       "featured": true
     }
   ],
